@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel='stylesheet' href="{{  url_for('static', filename='swiper-bundle.min.css')  }}">
+    <link rel='stylesheet' href="{{  url_for('static', filename='dashboard.css')  }}">
+    <script defer src="{{  url_for('static', filename='swiper-bundle.min-v2.js')  }}"></script>
+    <script defer src="{{  url_for('static', filename='base.js')  }}"></script>
+    <script defer src="{{  url_for('static', filename='dashboard.js')  }}"></script>
+</head>
+<body id="body" onload="start()">
+
+<div class="swiper">
+    <div class="swiper-wrapper">
+        <!--#################################### Basic info ####################################-->
+        <div class="swiper-slide dashboard">
+            <div class="left">
+                <div class="top" onclick="goFullscreen()">
+                    <h1 id="act-time">00:00:00</h1>
+                    <h2 id="act-date">1.1.2000</h2>
+                    <div class="tabulka" id="tabulka">
+                        <table>
+                            <tr><th></th><th>Po</th><th>Út</th><th>St</th><th>Čt</th><th>Pá</th><th>So</th><th>Ne</th></tr>
+                            <tr><th id="first-row"></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><th id="second-row"></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><th id="third-row"></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><th id="fourth-row"></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><th id="fifth-row"></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="bottom">
+                    <div class="temp-box">
+                        <div id="temp-inside">
+                            <!-- {{  temp_in  }} --> 100°C
+                        </div>
+                        <div id="temp-outside">
+                            <!-- {{  temp_out  }} --> 0°C
+                        </div>
+                    </div>
+                    <div class="hum-box">
+                        <div id="hum-inside">
+                            <!-- {{  hum_in  }} --> 100%
+                        </div>
+                        <div id="hum-outside">
+                            <!-- {{  hum_out  }} --> 0%
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="right">
+                <div class="top" id="canva">
+                    <audio id="audio" src="{{  url_for('static', filename='music.mp3')  }}"></audio>
+                    <canvas id="viz"></canvas>
+                </div>
+                <div class="bottom">
+                    <div class="posuvnik">
+                        <input type="range" id="seek" value="0" min="0" step="0.01"/>
+                    </div>
+                    <div class="butts">
+                        <button id="prev" onclick="prev()"><<</button>
+                        <button id="play-music">▶</button>
+                        <button id="next" onclick="next()">>></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--#################################### Počasí ####################################-->
+        <div class="swiper-slide">
+            Počasí
+        </div>
+
+        <!--#################################### Akce kalendář ####################################-->
+        <div class="swiper-slide">
+            Počasí
+        </div>
+
+        <!--#################################### News ####################################-->
+        <div class="swiper-slide">
+            Novinky
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
